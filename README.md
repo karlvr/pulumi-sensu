@@ -44,7 +44,8 @@ pulumi plugin install resource sensu 0.1.0 --server github://api.github.com/karl
 pulumi package add sensu@0.1.0
 ```
 
-Only the first machine needs `pulumi plugin install`. On other machines, such as CI, Pulumi downloads the provider from
+Run `pulumi plugin install` outside the project's directory, as Pulumi ignores `--server` in a project that already
+lists the package. Only the first machine needs it. On other machines, such as CI, Pulumi downloads the provider from
 the release when it needs it.
 
 From the source, which needs Go, as Pulumi builds the provider:
