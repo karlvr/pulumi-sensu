@@ -33,31 +33,33 @@ It does not manage the commercial APIs yet, such as secrets/v1, authentication/v
 
 ## Installing
 
-TypeScript and JavaScript:
+The SDKs are not on npm, PyPI or NuGet yet. Add the provider to a Pulumi project with `pulumi package add`. It
+generates an SDK for the project's language in `sdks`, and records the package in `Pulumi.yaml`. In a TypeScript
+project, the SDK is the dependency `pulumi-sensu`.
+
+From a GitHub release, which has the provider for each platform:
 
 ```shell
-npm install pulumi-sensu
+pulumi plugin install resource sensu 0.1.0 --server github://api.github.com/karlvr
+pulumi package add sensu@0.1.0
 ```
 
-Python:
+Only the first machine needs `pulumi plugin install`. On other machines, such as CI, Pulumi downloads the provider from
+the release when it needs it.
+
+From the source, which needs Go, as Pulumi builds the provider:
 
 ```shell
-pip install pulumi-sensu
+pulumi package add github.com/karlvr/pulumi-sensu.git/cmd/pulumi-resource-sensu@v0.1.0
 ```
 
-Go:
+Without a version, Pulumi uses the latest release.
+
+A Go program can also use the SDK in this repository:
 
 ```shell
-go get github.com/karlvr/pulumi-sensu/sdk/go/sensu
+go get github.com/karlvr/pulumi-sensu/sdk@v0.1.0
 ```
-
-.NET:
-
-```shell
-dotnet add package KarlVR.Pulumi.Sensu
-```
-
-Pulumi downloads the provider plugin from the GitHub releases of this repository when a program first uses it.
 
 ## Configuration
 
@@ -150,35 +152,12 @@ git push origin HEAD v0.1.0 sdk/v0.1.0
 ```
 
 The script generates the SDKs with the version, commits them and tags the commit. The `v` tag starts the release
-workflow, which builds the provider for each platform and publishes the SDKs. The `sdk/v` tag is the version of the Go
-SDK's module.
+workflow, which builds the provider for each platform and attaches it to a GitHub release. The `sdk/v` tag is the
+version of the Go SDK's module.
 
-The workflow needs:
-
-- The workflow `release.yml` as a [trusted publisher](https://docs.npmjs.com/trusted-publishers) of
-  `pulumi-sensu` on npm. npm adds a trusted publisher only to a package that exists, so publish the first
-  version by hand (see below).
-- The workflow as a [trusted publisher](https://docs.pypi.org/trusted-publishers/) of `pulumi-sensu` on PyPI, with
-  the environment `pypi`.
-- A `NUGET_API_KEY` secret that can publish `KarlVR.Pulumi.Sensu`.
-
-### The first npm release
-
-1. Run `scripts/release.sh` and push the tags as above. The `nodejs` job of the workflow fails, as the package does
-   not exist yet.
-2. Publish that version by hand, from the release commit:
-
-   ```shell
-   cd sdk/nodejs
-   npm install && npm run build
-   cp package.json README.md ../../LICENSE bin/
-   npm publish ./bin
-   ```
-
-3. On npmjs.com, in the settings of `pulumi-sensu`, add a trusted publisher: GitHub Actions, the user
-   `karlvr`, the repository `pulumi-sensu` and the workflow `release.yml`.
-4. Make the next release within 2 days. npm deletes a trusted publisher whose first publish does not happen in that
-   time.
+The workflow does not publish the SDKs to npm, PyPI or NuGet yet. The SDKs in `sdk` are kept up to date, and the
+names in `provider.go` (`pulumi-sensu`, `pulumi_sensu` and `KarlVR.Pulumi.Sensu`) are free, so that a later release
+can publish them.
 
 ## Licence
 
