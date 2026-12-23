@@ -1,0 +1,30 @@
+{
+    "name": "pulumi-sensu",
+    "version": "0.0.1-dev",
+    "keywords": [
+        "sensu",
+        "monitoring",
+        "observability",
+        "category/monitoring",
+        "kind/native"
+    ],
+    "homepage": "https://github.com/karlvr/pulumi-sensu",
+    "repository": "https://github.com/karlvr/pulumi-sensu",
+    "license": "Apache-2.0",
+    "scripts": {
+        "build": "tsc"
+    },
+    "dependencies": {
+        "@pulumi/pulumi": "^3.269.0"
+    },
+    "devDependencies": {
+        "@types/node": "^20",
+        "typescript": "^4.7.0"
+    },
+    "pulumi": {
+        "resource": true,
+        "name": "sensu",
+        "version": "0.0.1-dev",
+        "server": "github://api.github.com/karlvr"
+    }
+}

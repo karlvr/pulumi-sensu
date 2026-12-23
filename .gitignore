@@ -1,0 +1,15 @@
+/bin/
+/dist/
+/schema.json
+/sdk/nodejs/bin/
+/sdk/nodejs/node_modules/
+/sdk/python/build/
+/sdk/python/*.egg-info/
+__pycache__/
+/sdk/dotnet/bin/
+/sdk/dotnet/obj/
+/examples/*/node_modules/
+/examples/*/Pulumi.*.yaml
+/tests/e2e/Pulumi.*.yaml
+/examples/*/package-lock.json
+/sdk/nodejs/package-lock.json

@@ -1,0 +1,132 @@
+name: sensu-e2e
+runtime: yaml
+plugins:
+  providers:
+    - name: sensu
+      path: ../../bin
+resources:
+  ns:
+    type: sensu:index:Namespace
+    properties:
+      name: e2e
+  asset:
+    type: sensu:index:Asset
+    properties:
+      namespace: "${ns.name}"
+      builds:
+        - url: https://example.com/a.tar.gz
+          sha512: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+          filters: ["entity.system.os == 'linux'"]
+  hook:
+    type: sensu:index:Hook
+    properties:
+      namespace: "${ns.name}"
+      command: ps aux
+  filter:
+    type: sensu:index:EventFilter
+    properties:
+      namespace: "${ns.name}"
+      action: allow
+      expressions: ["event.check.occurrences == 1"]
+      when:
+        days:
+          all:
+            - begin: 9:00 AM
+              end: 5:00 PM
+  mutator:
+    type: sensu:index:Mutator
+    properties:
+      namespace: "${ns.name}"
+      type: javascript
+      eval: "return JSON.stringify(event)"
+  handler:
+    type: sensu:index:Handler
+    properties:
+      namespace: "${ns.name}"
+      type: pipe
+      command: cat
+      filters: ["${filter.name}"]
+      mutator: "${mutator.name}"
+      runtimeAssets: ["${asset.name}"]
+  handlerDefault:
+    type: sensu:index:Handler
+    properties:
+      namespace: "${ns.name}"
+      command: cat
+  tcp:
+    type: sensu:index:TcpStreamHandler
+    properties:
+      namespace: "${ns.name}"
+      address: 127.0.0.1:4242
+  sumo:
+    type: sensu:index:SumoLogicMetricsHandler
+    properties:
+      namespace: "${ns.name}"
+      url: https://example.com/receiver
+  pipeline:
+    type: sensu:index:Pipeline
+    properties:
+      namespace: "${ns.name}"
+      workflows:
+        - name: main
+          filters: [{name: "${filter.name}", type: EventFilter, apiVersion: core/v2}]
+          handler: {name: "${tcp.name}", type: TCPStreamHandler, apiVersion: pipeline/v1}
+  check:
+    type: sensu:index:Check
+    properties:
+      namespace: "${ns.name}"
+      command: "true"
+      interval: 30
+      subscriptions: [linux]
+      checkHooks: [{type: non-zero, hooks: ["${hook.name}"]}]
+      pipelines: [{name: "${pipeline.name}", type: Pipeline, apiVersion: core/v2}]
+  entity:
+    type: sensu:index:Entity
+    properties:
+      namespace: "${ns.name}"
+      subscriptions: [web]
+      deregistration: {handler: "${handler.name}"}
+  silence:
+    type: sensu:index:Silenced
+    properties:
+      namespace: "${ns.name}"
+      subscription: linux
+      check: "${check.name}"
+      reason: maintenance
+  role:
+    type: sensu:index:Role
+    properties:
+      namespace: "${ns.name}"
+      rules: [{verbs: [get, list], resources: [checks]}]
+  roleBinding:
+    type: sensu:index:RoleBinding
+    properties:
+      namespace: "${ns.name}"
+      roleRef: {type: Role, name: "${role.name}"}
+      subjects: [{type: Group, name: viewers}]
+  clusterRole:
+    type: sensu:index:ClusterRole
+    properties:
+      rules: [{verbs: ["*"], resources: ["*"]}]
+  clusterRoleBinding:
+    type: sensu:index:ClusterRoleBinding
+    properties:
+      roleRef: {type: ClusterRole, name: "${clusterRole.name}"}
+      subjects: [{type: User, name: "${user.username}"}]
+  user:
+    type: sensu:index:User
+    properties:
+      username: e2e-user
+      password: E2e-password-1
+      groups: [viewers]
+  key:
+    type: sensu:index:ApiKey
+    properties:
+      username: "${user.username}"
+  tessen:
+    type: sensu:index:Tessen
+    properties:
+      optOut: true
+outputs:
+  key: "${key.key}"
+  silence: "${silence.id}"

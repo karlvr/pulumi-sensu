@@ -1,0 +1,3 @@
+name: sensu-example
+description: Sensu checks, a handler and a role, with the Sensu provider
+runtime: nodejs

@@ -1,0 +1,13 @@
+{
+  "name": "sensu-example",
+  "private": true,
+  "main": "index.ts",
+  "dependencies": {
+    "pulumi-sensu": "file:../../sdk/nodejs/bin",
+    "@pulumi/pulumi": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.0.0"
+  }
+}

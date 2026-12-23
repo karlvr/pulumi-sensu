@@ -1,0 +1,21 @@
+[project]
+  name = "pulumi_sensu"
+  description = "Manage the configuration of Sensu Go: checks, handlers, filters, entities, RBAC and more."
+  dependencies = ["packaging>=24.0", "pulumi>=3.269.0,<4.0.0", "semver>=2.8.1", "typing-extensions>=4.11,<5; python_version < \"3.11\""]
+  keywords = ["sensu", "monitoring", "observability", "category/monitoring", "kind/native"]
+  license = "Apache-2.0"
+  readme = "README.md"
+  requires-python = ">=3.9"
+  version = "0.0.1+dev"
+  [project.urls]
+    Homepage = "https://github.com/karlvr/pulumi-sensu"
+    Repository = "https://github.com/karlvr/pulumi-sensu"
+
+[build-system]
+  requires = ["setuptools>=77.0"]
+  build-backend = "setuptools.build_meta"
+
+[tool]
+  [tool.setuptools]
+    [tool.setuptools.package-data]
+      pulumi_sensu = ["py.typed", "pulumi-plugin.json"]

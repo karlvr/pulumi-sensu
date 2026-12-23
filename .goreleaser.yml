@@ -1,0 +1,23 @@
+# Builds the provider for each platform. Pulumi downloads the archives from the GitHub release, as
+# pulumi-resource-sensu-v<version>-<os>-<arch>.tar.gz.
+version: 2
+project_name: pulumi-resource-sensu
+builds:
+  - main: ./cmd/pulumi-resource-sensu
+    binary: pulumi-resource-sensu
+    env:
+      - CGO_ENABLED=0
+    goos: [darwin, linux, windows]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w -X github.com/karlvr/pulumi-sensu/provider.Version={{ .Version }}
+archives:
+  - name_template: "{{ .Binary }}-{{ .Tag }}-{{ .Os }}-{{ .Arch }}"
+    formats: [tar.gz]
+    files: [LICENSE]
+checksum:
+  name_template: checksums.txt
+changelog:
+  disable: true
+release:
+  draft: false

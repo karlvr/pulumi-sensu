@@ -1,0 +1,24 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - uses: pulumi/actions@v7
+        with:
+          pulumi-version-file: .pulumi-version
+      - run: make lint test
+      - name: Check that the committed SDKs match the provider
+        run: |
+          make sdks VERSION="$(jq -r .version sdk/go/sensu/pulumi-plugin.json)"
+          git diff --exit-code -- sdk
+      - run: make e2e
