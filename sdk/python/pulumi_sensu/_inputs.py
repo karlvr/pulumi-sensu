@@ -17,6 +17,8 @@ from . import _utilities
 __all__ = [
     'AssetBuildArgs',
     'AssetBuildArgsDict',
+    'BonsaiAssetArgs',
+    'BonsaiAssetArgsDict',
     'CheckHookArgs',
     'CheckHookArgsDict',
     'DeregistrationArgs',
@@ -138,6 +140,55 @@ class AssetBuildArgs:
     @headers.setter
     def headers(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "headers", value)
+
+
+class BonsaiAssetArgsDict(TypedDict):
+    asset: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of the asset in Bonsai, such as sensu/sensu-slack-handler. It defaults to the name of the Asset.
+    """
+    version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The version of the asset, such as 1.6.2. When it is not set, the asset has the latest version in Bonsai, as with sensuctl asset add, and a preview shows a new version as a change.
+    """
+
+@pulumi.input_type
+class BonsaiAssetArgs:
+    def __init__(__self__, *,
+                 asset: pulumi.Input[Optional[_builtins.str]] = None,
+                 version: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] asset: The name of the asset in Bonsai, such as sensu/sensu-slack-handler. It defaults to the name of the Asset.
+        :param pulumi.Input[_builtins.str] version: The version of the asset, such as 1.6.2. When it is not set, the asset has the latest version in Bonsai, as with sensuctl asset add, and a preview shows a new version as a change.
+        """
+        if asset is not None:
+            pulumi.set(__self__, "asset", asset)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def asset(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the asset in Bonsai, such as sensu/sensu-slack-handler. It defaults to the name of the Asset.
+        """
+        return pulumi.get(self, "asset")
+
+    @asset.setter
+    def asset(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "asset", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The version of the asset, such as 1.6.2. When it is not set, the asset has the latest version in Bonsai, as with sensuctl asset add, and a preview shows a new version as a change.
+        """
+        return pulumi.get(self, "version")
+
+    @version.setter
+    def version(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "version", value)
 
 
 class CheckHookArgsDict(TypedDict):

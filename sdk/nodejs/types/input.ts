@@ -24,6 +24,17 @@ export interface AssetBuildArgs {
     url: pulumi.Input<string>;
 }
 
+export interface BonsaiAssetArgs {
+    /**
+     * The name of the asset in Bonsai, such as sensu/sensu-slack-handler. It defaults to the name of the Asset.
+     */
+    asset?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the asset, such as 1.6.2. When it is not set, the asset has the latest version in Bonsai, as with sensuctl asset add, and a preview shows a new version as a change.
+     */
+    version?: pulumi.Input<string | undefined>;
+}
+
 export interface CheckHookArgs {
     /**
      * The names of the hooks to run.

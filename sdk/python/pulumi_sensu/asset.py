@@ -22,6 +22,7 @@ __all__ = ['AssetArgs', 'Asset']
 class AssetArgs:
     def __init__(__self__, *,
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 bonsai: pulumi.Input[Optional['BonsaiAssetArgs']] = None,
                  builds: pulumi.Input[Optional[Sequence[pulumi.Input['AssetBuildArgs']]]] = None,
                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -34,6 +35,7 @@ class AssetArgs:
         The set of arguments for constructing a Asset resource.
 
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the resource, which are not used to identify it.
+        :param pulumi.Input['BonsaiAssetArgs'] bonsai: The asset in Bonsai, the registry of Sensu assets, that the archives and the io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers or builds with it.
         :param pulumi.Input[Sequence[pulumi.Input['AssetBuildArgs']]] builds: Archives for different platforms. An agent installs the first one whose filters match.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filters: Sensu query expressions that an agent must match to install the asset, such as "entity.system.os == 'linux'".
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: HTTP headers for the download.
@@ -41,10 +43,12 @@ class AssetArgs:
         :param pulumi.Input[_builtins.str] name: The name of the resource. It defaults to the Pulumi resource name with a random suffix. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] namespace: The namespace of the resource. It defaults to the provider's namespace. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] sha512: The SHA-512 checksum of the archive.
-        :param pulumi.Input[_builtins.str] url: The URL of the archive. Set url and sha512, or builds.
+        :param pulumi.Input[_builtins.str] url: The URL of the archive. Set url and sha512, or builds, or bonsai.
         """
         if annotations is not None:
             pulumi.set(__self__, "annotations", annotations)
+        if bonsai is not None:
+            pulumi.set(__self__, "bonsai", bonsai)
         if builds is not None:
             pulumi.set(__self__, "builds", builds)
         if filters is not None:
@@ -73,6 +77,18 @@ class AssetArgs:
     @annotations.setter
     def annotations(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "annotations", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def bonsai(self) -> pulumi.Input[Optional['BonsaiAssetArgs']]:
+        """
+        The asset in Bonsai, the registry of Sensu assets, that the archives and the io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers or builds with it.
+        """
+        return pulumi.get(self, "bonsai")
+
+    @bonsai.setter
+    def bonsai(self, value: pulumi.Input[Optional['BonsaiAssetArgs']]):
+        pulumi.set(self, "bonsai", value)
 
     @_builtins.property
     @pulumi.getter
@@ -162,7 +178,7 @@ class AssetArgs:
     @pulumi.getter
     def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The URL of the archive. Set url and sha512, or builds.
+        The URL of the archive. Set url and sha512, or builds, or bonsai.
         """
         return pulumi.get(self, "url")
 
@@ -178,6 +194,7 @@ class Asset(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 bonsai: pulumi.Input[Optional[Union['BonsaiAssetArgs', 'BonsaiAssetArgsDict', 'outputs.BonsaiAsset']]] = None,
                  builds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AssetBuildArgs', 'AssetBuildArgsDict', 'outputs.AssetBuild']]]]] = None,
                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -188,13 +205,14 @@ class Asset(pulumi.CustomResource):
                  url: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        An asset is an archive of executables or libraries that agents and backends download and install to run checks, handlers, mutators and filters.
+        An asset is an archive of executables or libraries that agents and backends download and install to run checks, handlers, mutators and filters. Set bonsai to get the archives from Bonsai.
 
         The ID of an asset is namespace/name.
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] annotations: Annotations for the resource, which are not used to identify it.
+        :param pulumi.Input[Union['BonsaiAssetArgs', 'BonsaiAssetArgsDict', 'outputs.BonsaiAsset']] bonsai: The asset in Bonsai, the registry of Sensu assets, that the archives and the io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers or builds with it.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AssetBuildArgs', 'AssetBuildArgsDict', 'outputs.AssetBuild']]]] builds: Archives for different platforms. An agent installs the first one whose filters match.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] filters: Sensu query expressions that an agent must match to install the asset, such as "entity.system.os == 'linux'".
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] headers: HTTP headers for the download.
@@ -202,7 +220,7 @@ class Asset(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] name: The name of the resource. It defaults to the Pulumi resource name with a random suffix. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] namespace: The namespace of the resource. It defaults to the provider's namespace. Changing it replaces the resource.
         :param pulumi.Input[_builtins.str] sha512: The SHA-512 checksum of the archive.
-        :param pulumi.Input[_builtins.str] url: The URL of the archive. Set url and sha512, or builds.
+        :param pulumi.Input[_builtins.str] url: The URL of the archive. Set url and sha512, or builds, or bonsai.
         """
         ...
     @overload
@@ -211,7 +229,7 @@ class Asset(pulumi.CustomResource):
                  args: Optional[AssetArgs] = None,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        An asset is an archive of executables or libraries that agents and backends download and install to run checks, handlers, mutators and filters.
+        An asset is an archive of executables or libraries that agents and backends download and install to run checks, handlers, mutators and filters. Set bonsai to get the archives from Bonsai.
 
         The ID of an asset is namespace/name.
 
@@ -231,6 +249,7 @@ class Asset(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  annotations: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
+                 bonsai: pulumi.Input[Optional[Union['BonsaiAssetArgs', 'BonsaiAssetArgsDict', 'outputs.BonsaiAsset']]] = None,
                  builds: pulumi.Input[Optional[Sequence[pulumi.Input[Union['AssetBuildArgs', 'AssetBuildArgsDict', 'outputs.AssetBuild']]]]] = None,
                  filters: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  headers: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
@@ -249,6 +268,7 @@ class Asset(pulumi.CustomResource):
             __props__ = AssetArgs.__new__(AssetArgs)
 
             __props__.__dict__["annotations"] = annotations
+            __props__.__dict__["bonsai"] = bonsai
             __props__.__dict__["builds"] = builds
             __props__.__dict__["filters"] = filters
             __props__.__dict__["headers"] = headers
@@ -282,6 +302,7 @@ class Asset(pulumi.CustomResource):
         __props__ = AssetArgs.__new__(AssetArgs)
 
         __props__.__dict__["annotations"] = None
+        __props__.__dict__["bonsai"] = None
         __props__.__dict__["builds"] = None
         __props__.__dict__["filters"] = None
         __props__.__dict__["headers"] = None
@@ -305,6 +326,14 @@ class Asset(pulumi.CustomResource):
         Annotations for the resource, which are not used to identify it.
         """
         return pulumi.get(self, "annotations")
+
+    @_builtins.property
+    @pulumi.getter
+    def bonsai(self) -> pulumi.Output[Optional['outputs.BonsaiAsset']]:
+        """
+        The asset in Bonsai, the registry of Sensu assets, that the archives and the io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers or builds with it.
+        """
+        return pulumi.get(self, "bonsai")
 
     @_builtins.property
     @pulumi.getter
@@ -366,7 +395,7 @@ class Asset(pulumi.CustomResource):
     @pulumi.getter
     def url(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The URL of the archive. Set url and sha512, or builds.
+        The URL of the archive. Set url and sha512, or builds, or bonsai.
         """
         return pulumi.get(self, "url")
 

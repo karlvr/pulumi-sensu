@@ -19,6 +19,20 @@ resources:
         - url: https://example.com/a.tar.gz
           sha512: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
           filters: ["entity.system.os == 'linux'"]
+  # The archives of these assets come from Bonsai
+  pinnedAsset:
+    type: sensu:index:Asset
+    properties:
+      name: sensu/sensu-slack-handler
+      namespace: "${ns.name}"
+      bonsai:
+        version: 1.6.2
+  latestAsset:
+    type: sensu:index:Asset
+    properties:
+      name: sensu/http-checks
+      namespace: "${ns.name}"
+      bonsai: {}
   hook:
     type: sensu:index:Hook
     properties:

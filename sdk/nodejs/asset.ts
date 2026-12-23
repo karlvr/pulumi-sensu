@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * An asset is an archive of executables or libraries that agents and backends download and install to run checks, handlers, mutators and filters.
+ * An asset is an archive of executables or libraries that agents and backends download and install to run checks, handlers, mutators and filters. Set bonsai to get the archives from Bonsai.
  *
  * The ID of an asset is namespace/name.
  */
@@ -53,6 +53,10 @@ export class Asset extends pulumi.CustomResource {
      */
     declare public readonly annotations: pulumi.Output<{[key: string]: string} | undefined>;
     /**
+     * The asset in Bonsai, the registry of Sensu assets, that the archives and the io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers or builds with it.
+     */
+    declare public readonly bonsai: pulumi.Output<outputs.BonsaiAsset | undefined>;
+    /**
      * Archives for different platforms. An agent installs the first one whose filters match.
      */
     declare public readonly builds: pulumi.Output<outputs.AssetBuild[] | undefined>;
@@ -81,7 +85,7 @@ export class Asset extends pulumi.CustomResource {
      */
     declare public readonly sha512: pulumi.Output<string | undefined>;
     /**
-     * The URL of the archive. Set url and sha512, or builds.
+     * The URL of the archive. Set url and sha512, or builds, or bonsai.
      */
     declare public readonly url: pulumi.Output<string | undefined>;
 
@@ -97,6 +101,7 @@ export class Asset extends pulumi.CustomResource {
         opts = opts || {};
         if (!opts.id) {
             resourceInputs["annotations"] = args?.annotations;
+            resourceInputs["bonsai"] = args?.bonsai;
             resourceInputs["builds"] = args?.builds;
             resourceInputs["filters"] = args?.filters;
             resourceInputs["headers"] = args?.headers;
@@ -107,6 +112,7 @@ export class Asset extends pulumi.CustomResource {
             resourceInputs["url"] = args?.url;
         } else {
             resourceInputs["annotations"] = undefined /*out*/;
+            resourceInputs["bonsai"] = undefined /*out*/;
             resourceInputs["builds"] = undefined /*out*/;
             resourceInputs["filters"] = undefined /*out*/;
             resourceInputs["headers"] = undefined /*out*/;
@@ -131,6 +137,10 @@ export interface AssetArgs {
      * Annotations for the resource, which are not used to identify it.
      */
     annotations?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    /**
+     * The asset in Bonsai, the registry of Sensu assets, that the archives and the io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers or builds with it.
+     */
+    bonsai?: pulumi.Input<inputs.BonsaiAssetArgs | undefined>;
     /**
      * Archives for different platforms. An agent installs the first one whose filters match.
      */
@@ -160,7 +170,7 @@ export interface AssetArgs {
      */
     sha512?: pulumi.Input<string | undefined>;
     /**
-     * The URL of the archive. Set url and sha512, or builds.
+     * The URL of the archive. Set url and sha512, or builds, or bonsai.
      */
     url?: pulumi.Input<string | undefined>;
 }

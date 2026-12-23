@@ -17,6 +17,7 @@ from . import outputs
 
 __all__ = [
     'AssetBuild',
+    'BonsaiAsset',
     'CheckHook',
     'Deregistration',
     'HandlerSocket',
@@ -87,6 +88,37 @@ class AssetBuild(dict):
         HTTP headers for the download.
         """
         return pulumi.get(self, "headers")
+
+
+@pulumi.output_type
+class BonsaiAsset(dict):
+    def __init__(__self__, *,
+                 asset: Optional[_builtins.str] = None,
+                 version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str asset: The name of the asset in Bonsai, such as sensu/sensu-slack-handler. It defaults to the name of the Asset.
+        :param _builtins.str version: The version of the asset, such as 1.6.2. When it is not set, the asset has the latest version in Bonsai, as with sensuctl asset add, and a preview shows a new version as a change.
+        """
+        if asset is not None:
+            pulumi.set(__self__, "asset", asset)
+        if version is not None:
+            pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def asset(self) -> Optional[_builtins.str]:
+        """
+        The name of the asset in Bonsai, such as sensu/sensu-slack-handler. It defaults to the name of the Asset.
+        """
+        return pulumi.get(self, "asset")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> Optional[_builtins.str]:
+        """
+        The version of the asset, such as 1.6.2. When it is not set, the asset has the latest version in Bonsai, as with sensuctl asset add, and a preview shows a new version as a change.
+        """
+        return pulumi.get(self, "version")
 
 
 @pulumi.output_type

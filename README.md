@@ -94,9 +94,15 @@ pulumi config set --secret sensu:apiKey <key>
 ```typescript
 import * as sensu from "pulumi-sensu";
 
+// The latest version of the asset in Bonsai
+const slackHandler = new sensu.Asset("sensu-slack-handler", {
+    name: "sensu/sensu-slack-handler",
+    bonsai: {},
+});
+
 const slack = new sensu.Handler("slack", {
     command: "sensu-slack-handler --channel '#alerts'",
-    runtimeAssets: ["sensu/sensu-slack-handler"],
+    runtimeAssets: [slackHandler.name],
 });
 
 new sensu.Check("cpu", {
@@ -117,6 +123,12 @@ new sensu.Check("cpu", {
 - **Configuration.** A change to the configuration of the provider, or to its version, updates the provider. Only a
   change to `namespace` replaces the provider, and so replaces its resources. The values of the environment variables
   do not go into the state.
+- **Bonsai.** An `Asset` that sets `bonsai` gets its builds and its `io.sensu.bonsai` annotations from
+  [Bonsai](https://bonsai.sensu.io), as `sensuctl asset add` does. `bonsai.asset` defaults to the `name` of the asset.
+  With `bonsai.version`, the asset stays at that version. Without it, the asset has the latest version, which the
+  provider chooses as `sensuctl` does, so a preview shows a new version as a change and an update installs it. The
+  provider uses Bonsai for a new or changed version, and for the latest version of an asset without a version. When
+  Bonsai is down, an asset without a version keeps the version that it has, with a warning.
 - **IDs.** The ID of a resource in a namespace is `namespace/name`, such as `default/cpu`. The ID of a resource without
   a namespace, such as a cluster role or a user, is its name. Use these IDs with `pulumi import`.
 - **Existing resources.** Creating a resource that exists in Sensu fails, so that Pulumi does not take over a resource

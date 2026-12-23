@@ -92,6 +92,13 @@ func emptyMapToNil(m map[string]string) map[string]string {
 	return m
 }
 
+func emptySliceToNil(s []string) []string {
+	if len(s) == 0 {
+		return nil
+	}
+	return s
+}
+
 // base implements the Pulumi resource lifecycle for a Sensu resource whose inputs, A, are also its state. A embeds
 // Metadata or ClusterMetadata, and its other fields have json tags with their names in the Sensu API.
 type base[A any, PA interface {
@@ -201,6 +208,7 @@ func (base[A, PA]) Delete(ctx context.Context, req infer.DeleteRequest[A]) (infe
 // Make sure that base implements the optional parts of the lifecycle.
 var (
 	_ infer.CustomCheck[CheckArgs]             = base[CheckArgs, *CheckArgs]{}
+	_ infer.CustomCheck[AssetArgs]             = Asset{}
 	_ infer.CustomUpdate[CheckArgs, CheckArgs] = base[CheckArgs, *CheckArgs]{}
 	_ infer.CustomRead[CheckArgs, CheckArgs]   = base[CheckArgs, *CheckArgs]{}
 	_ infer.CustomDelete[CheckArgs]            = base[CheckArgs, *CheckArgs]{}

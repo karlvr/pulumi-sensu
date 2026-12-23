@@ -24,6 +24,17 @@ export interface AssetBuild {
     url: string;
 }
 
+export interface BonsaiAsset {
+    /**
+     * The name of the asset in Bonsai, such as sensu/sensu-slack-handler. It defaults to the name of the Asset.
+     */
+    asset?: string;
+    /**
+     * The version of the asset, such as 1.6.2. When it is not set, the asset has the latest version in Bonsai, as with sensuctl asset add, and a preview shows a new version as a change.
+     */
+    version?: string;
+}
+
 export interface CheckHook {
     /**
      * The names of the hooks to run.

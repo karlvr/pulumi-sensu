@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// An asset is an archive of executables or libraries that agents and backends download and install to run checks, handlers, mutators and filters.
+// An asset is an archive of executables or libraries that agents and backends download and install to run checks, handlers, mutators and filters. Set bonsai to get the archives from Bonsai.
 //
 // The ID of an asset is namespace/name.
 type Asset struct {
@@ -19,6 +19,8 @@ type Asset struct {
 
 	// Annotations for the resource, which are not used to identify it.
 	Annotations pulumi.StringMapOutput `pulumi:"annotations"`
+	// The asset in Bonsai, the registry of Sensu assets, that the archives and the io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers or builds with it.
+	Bonsai BonsaiAssetPtrOutput `pulumi:"bonsai"`
 	// Archives for different platforms. An agent installs the first one whose filters match.
 	Builds AssetBuildArrayOutput `pulumi:"builds"`
 	// Sensu query expressions that an agent must match to install the asset, such as "entity.system.os == 'linux'".
@@ -33,7 +35,7 @@ type Asset struct {
 	Namespace pulumi.StringPtrOutput `pulumi:"namespace"`
 	// The SHA-512 checksum of the archive.
 	Sha512 pulumi.StringPtrOutput `pulumi:"sha512"`
-	// The URL of the archive. Set url and sha512, or builds.
+	// The URL of the archive. Set url and sha512, or builds, or bonsai.
 	Url pulumi.StringPtrOutput `pulumi:"url"`
 }
 
@@ -90,6 +92,8 @@ func AssetExists(ctx *pulumi.Context,
 type assetArgs struct {
 	// Annotations for the resource, which are not used to identify it.
 	Annotations map[string]string `pulumi:"annotations"`
+	// The asset in Bonsai, the registry of Sensu assets, that the archives and the io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers or builds with it.
+	Bonsai *BonsaiAsset `pulumi:"bonsai"`
 	// Archives for different platforms. An agent installs the first one whose filters match.
 	Builds []AssetBuild `pulumi:"builds"`
 	// Sensu query expressions that an agent must match to install the asset, such as "entity.system.os == 'linux'".
@@ -104,7 +108,7 @@ type assetArgs struct {
 	Namespace *string `pulumi:"namespace"`
 	// The SHA-512 checksum of the archive.
 	Sha512 *string `pulumi:"sha512"`
-	// The URL of the archive. Set url and sha512, or builds.
+	// The URL of the archive. Set url and sha512, or builds, or bonsai.
 	Url *string `pulumi:"url"`
 }
 
@@ -112,6 +116,8 @@ type assetArgs struct {
 type AssetArgs struct {
 	// Annotations for the resource, which are not used to identify it.
 	Annotations pulumi.StringMapInput
+	// The asset in Bonsai, the registry of Sensu assets, that the archives and the io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers or builds with it.
+	Bonsai BonsaiAssetPtrInput
 	// Archives for different platforms. An agent installs the first one whose filters match.
 	Builds AssetBuildArrayInput
 	// Sensu query expressions that an agent must match to install the asset, such as "entity.system.os == 'linux'".
@@ -126,7 +132,7 @@ type AssetArgs struct {
 	Namespace pulumi.StringPtrInput
 	// The SHA-512 checksum of the archive.
 	Sha512 pulumi.StringPtrInput
-	// The URL of the archive. Set url and sha512, or builds.
+	// The URL of the archive. Set url and sha512, or builds, or bonsai.
 	Url pulumi.StringPtrInput
 }
 
@@ -222,6 +228,11 @@ func (o AssetOutput) Annotations() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Asset) pulumi.StringMapOutput { return v.Annotations }).(pulumi.StringMapOutput)
 }
 
+// The asset in Bonsai, the registry of Sensu assets, that the archives and the io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers or builds with it.
+func (o AssetOutput) Bonsai() BonsaiAssetPtrOutput {
+	return o.ApplyT(func(v *Asset) BonsaiAssetPtrOutput { return v.Bonsai }).(BonsaiAssetPtrOutput)
+}
+
 // Archives for different platforms. An agent installs the first one whose filters match.
 func (o AssetOutput) Builds() AssetBuildArrayOutput {
 	return o.ApplyT(func(v *Asset) AssetBuildArrayOutput { return v.Builds }).(AssetBuildArrayOutput)
@@ -257,7 +268,7 @@ func (o AssetOutput) Sha512() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Asset) pulumi.StringPtrOutput { return v.Sha512 }).(pulumi.StringPtrOutput)
 }
 
-// The URL of the archive. Set url and sha512, or builds.
+// The URL of the archive. Set url and sha512, or builds, or bonsai.
 func (o AssetOutput) Url() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Asset) pulumi.StringPtrOutput { return v.Url }).(pulumi.StringPtrOutput)
 }

@@ -137,6 +137,162 @@ func (o AssetBuildArrayOutput) Index(i pulumi.IntInput) AssetBuildOutput {
 	}).(AssetBuildOutput)
 }
 
+type BonsaiAsset struct {
+	// The name of the asset in Bonsai, such as sensu/sensu-slack-handler. It defaults to the name of the Asset.
+	Asset *string `pulumi:"asset"`
+	// The version of the asset, such as 1.6.2. When it is not set, the asset has the latest version in Bonsai, as with sensuctl asset add, and a preview shows a new version as a change.
+	Version *string `pulumi:"version"`
+}
+
+// BonsaiAssetInput is an input type that accepts BonsaiAssetArgs and BonsaiAssetOutput values.
+// You can construct a concrete instance of `BonsaiAssetInput` via:
+//
+//	BonsaiAssetArgs{...}
+type BonsaiAssetInput interface {
+	pulumi.Input
+
+	ToBonsaiAssetOutput() BonsaiAssetOutput
+	ToBonsaiAssetOutputWithContext(context.Context) BonsaiAssetOutput
+}
+
+type BonsaiAssetArgs struct {
+	// The name of the asset in Bonsai, such as sensu/sensu-slack-handler. It defaults to the name of the Asset.
+	Asset pulumi.StringPtrInput `pulumi:"asset"`
+	// The version of the asset, such as 1.6.2. When it is not set, the asset has the latest version in Bonsai, as with sensuctl asset add, and a preview shows a new version as a change.
+	Version pulumi.StringPtrInput `pulumi:"version"`
+}
+
+func (BonsaiAssetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*BonsaiAsset)(nil)).Elem()
+}
+
+func (i BonsaiAssetArgs) ToBonsaiAssetOutput() BonsaiAssetOutput {
+	return i.ToBonsaiAssetOutputWithContext(context.Background())
+}
+
+func (i BonsaiAssetArgs) ToBonsaiAssetOutputWithContext(ctx context.Context) BonsaiAssetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BonsaiAssetOutput)
+}
+
+func (i BonsaiAssetArgs) ToBonsaiAssetPtrOutput() BonsaiAssetPtrOutput {
+	return i.ToBonsaiAssetPtrOutputWithContext(context.Background())
+}
+
+func (i BonsaiAssetArgs) ToBonsaiAssetPtrOutputWithContext(ctx context.Context) BonsaiAssetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BonsaiAssetOutput).ToBonsaiAssetPtrOutputWithContext(ctx)
+}
+
+// BonsaiAssetPtrInput is an input type that accepts BonsaiAssetArgs, BonsaiAssetPtr and BonsaiAssetPtrOutput values.
+// You can construct a concrete instance of `BonsaiAssetPtrInput` via:
+//
+//	        BonsaiAssetArgs{...}
+//
+//	or:
+//
+//	        nil
+type BonsaiAssetPtrInput interface {
+	pulumi.Input
+
+	ToBonsaiAssetPtrOutput() BonsaiAssetPtrOutput
+	ToBonsaiAssetPtrOutputWithContext(context.Context) BonsaiAssetPtrOutput
+}
+
+type bonsaiAssetPtrType BonsaiAssetArgs
+
+func BonsaiAssetPtr(v *BonsaiAssetArgs) BonsaiAssetPtrInput {
+	return (*bonsaiAssetPtrType)(v)
+}
+
+func (*bonsaiAssetPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**BonsaiAsset)(nil)).Elem()
+}
+
+func (i *bonsaiAssetPtrType) ToBonsaiAssetPtrOutput() BonsaiAssetPtrOutput {
+	return i.ToBonsaiAssetPtrOutputWithContext(context.Background())
+}
+
+func (i *bonsaiAssetPtrType) ToBonsaiAssetPtrOutputWithContext(ctx context.Context) BonsaiAssetPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(BonsaiAssetPtrOutput)
+}
+
+type BonsaiAssetOutput struct{ *pulumi.OutputState }
+
+func (BonsaiAssetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*BonsaiAsset)(nil)).Elem()
+}
+
+func (o BonsaiAssetOutput) ToBonsaiAssetOutput() BonsaiAssetOutput {
+	return o
+}
+
+func (o BonsaiAssetOutput) ToBonsaiAssetOutputWithContext(ctx context.Context) BonsaiAssetOutput {
+	return o
+}
+
+func (o BonsaiAssetOutput) ToBonsaiAssetPtrOutput() BonsaiAssetPtrOutput {
+	return o.ToBonsaiAssetPtrOutputWithContext(context.Background())
+}
+
+func (o BonsaiAssetOutput) ToBonsaiAssetPtrOutputWithContext(ctx context.Context) BonsaiAssetPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v BonsaiAsset) *BonsaiAsset {
+		return &v
+	}).(BonsaiAssetPtrOutput)
+}
+
+// The name of the asset in Bonsai, such as sensu/sensu-slack-handler. It defaults to the name of the Asset.
+func (o BonsaiAssetOutput) Asset() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BonsaiAsset) *string { return v.Asset }).(pulumi.StringPtrOutput)
+}
+
+// The version of the asset, such as 1.6.2. When it is not set, the asset has the latest version in Bonsai, as with sensuctl asset add, and a preview shows a new version as a change.
+func (o BonsaiAssetOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v BonsaiAsset) *string { return v.Version }).(pulumi.StringPtrOutput)
+}
+
+type BonsaiAssetPtrOutput struct{ *pulumi.OutputState }
+
+func (BonsaiAssetPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**BonsaiAsset)(nil)).Elem()
+}
+
+func (o BonsaiAssetPtrOutput) ToBonsaiAssetPtrOutput() BonsaiAssetPtrOutput {
+	return o
+}
+
+func (o BonsaiAssetPtrOutput) ToBonsaiAssetPtrOutputWithContext(ctx context.Context) BonsaiAssetPtrOutput {
+	return o
+}
+
+func (o BonsaiAssetPtrOutput) Elem() BonsaiAssetOutput {
+	return o.ApplyT(func(v *BonsaiAsset) BonsaiAsset {
+		if v != nil {
+			return *v
+		}
+		var ret BonsaiAsset
+		return ret
+	}).(BonsaiAssetOutput)
+}
+
+// The name of the asset in Bonsai, such as sensu/sensu-slack-handler. It defaults to the name of the Asset.
+func (o BonsaiAssetPtrOutput) Asset() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BonsaiAsset) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Asset
+	}).(pulumi.StringPtrOutput)
+}
+
+// The version of the asset, such as 1.6.2. When it is not set, the asset has the latest version in Bonsai, as with sensuctl asset add, and a preview shows a new version as a change.
+func (o BonsaiAssetPtrOutput) Version() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *BonsaiAsset) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Version
+	}).(pulumi.StringPtrOutput)
+}
+
 type CheckHook struct {
 	// The names of the hooks to run.
 	Hooks []string `pulumi:"hooks"`
@@ -2391,6 +2547,8 @@ func (o TimeWindowWhenPtrOutput) Days() TimeWindowDaysPtrOutput {
 func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AssetBuildInput)(nil)).Elem(), AssetBuildArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AssetBuildArrayInput)(nil)).Elem(), AssetBuildArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BonsaiAssetInput)(nil)).Elem(), BonsaiAssetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*BonsaiAssetPtrInput)(nil)).Elem(), BonsaiAssetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CheckHookInput)(nil)).Elem(), CheckHookArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CheckHookArrayInput)(nil)).Elem(), CheckHookArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeregistrationInput)(nil)).Elem(), DeregistrationArgs{})
@@ -2427,6 +2585,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*TimeWindowWhenPtrInput)(nil)).Elem(), TimeWindowWhenArgs{})
 	pulumi.RegisterOutputType(AssetBuildOutput{})
 	pulumi.RegisterOutputType(AssetBuildArrayOutput{})
+	pulumi.RegisterOutputType(BonsaiAssetOutput{})
+	pulumi.RegisterOutputType(BonsaiAssetPtrOutput{})
 	pulumi.RegisterOutputType(CheckHookOutput{})
 	pulumi.RegisterOutputType(CheckHookArrayOutput{})
 	pulumi.RegisterOutputType(DeregistrationOutput{})

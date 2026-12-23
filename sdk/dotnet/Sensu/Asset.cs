@@ -11,7 +11,7 @@ using Pulumi;
 namespace KarlVR.Pulumi.Sensu
 {
     /// <summary>
-    /// An asset is an archive of executables or libraries that agents and backends download and install to run checks, handlers, mutators and filters.
+    /// An asset is an archive of executables or libraries that agents and backends download and install to run checks, handlers, mutators and filters. Set bonsai to get the archives from Bonsai.
     /// 
     /// The ID of an asset is namespace/name.
     /// </summary>
@@ -23,6 +23,12 @@ namespace KarlVR.Pulumi.Sensu
         /// </summary>
         [Output("annotations")]
         public Output<ImmutableDictionary<string, string>?> Annotations { get; private set; } = null!;
+
+        /// <summary>
+        /// The asset in Bonsai, the registry of Sensu assets, that the archives and the io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers or builds with it.
+        /// </summary>
+        [Output("bonsai")]
+        public Output<Outputs.BonsaiAsset?> Bonsai { get; private set; } = null!;
 
         /// <summary>
         /// Archives for different platforms. An agent installs the first one whose filters match.
@@ -67,7 +73,7 @@ namespace KarlVR.Pulumi.Sensu
         public Output<string?> Sha512 { get; private set; } = null!;
 
         /// <summary>
-        /// The URL of the archive. Set url and sha512, or builds.
+        /// The URL of the archive. Set url and sha512, or builds, or bonsai.
         /// </summary>
         [Output("url")]
         public Output<string?> Url { get; private set; } = null!;
@@ -134,6 +140,12 @@ namespace KarlVR.Pulumi.Sensu
             get => _annotations ?? (_annotations = new InputMap<string>());
             set => _annotations = value;
         }
+
+        /// <summary>
+        /// The asset in Bonsai, the registry of Sensu assets, that the archives and the io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers or builds with it.
+        /// </summary>
+        [Input("bonsai")]
+        public Input<Inputs.BonsaiAssetArgs>? Bonsai { get; set; }
 
         [Input("builds")]
         private InputList<Inputs.AssetBuildArgs>? _builds;
@@ -202,7 +214,7 @@ namespace KarlVR.Pulumi.Sensu
         public Input<string>? Sha512 { get; set; }
 
         /// <summary>
-        /// The URL of the archive. Set url and sha512, or builds.
+        /// The URL of the archive. Set url and sha512, or builds, or bonsai.
         /// </summary>
         [Input("url")]
         public Input<string>? Url { get; set; }

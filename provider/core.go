@@ -1,6 +1,11 @@
 package provider
 
-import "github.com/pulumi/pulumi-go-provider/infer"
+import (
+	"context"
+
+	p "github.com/pulumi/pulumi-go-provider"
+	"github.com/pulumi/pulumi-go-provider/infer"
+)
 
 // Handler is a Sensu event handler, the core/v2 Handler.
 type Handler struct {
@@ -160,8 +165,33 @@ type Asset struct {
 
 func (s *Asset) Annotate(a infer.Annotator) {
 	a.Describe(&s, "An asset is an archive of executables or libraries that agents and backends download and "+
-		"install to run checks, handlers, mutators and filters.\n\n"+
+		"install to run checks, handlers, mutators and filters. Set bonsai to get the archives from Bonsai.\n\n"+
 		"The ID of an asset is namespace/name.")
+}
+
+// Check applies the defaults and, for an asset that sets bonsai, gets its archives and annotations from Bonsai. It
+// does not use Bonsai while the inputs that it needs are not known.
+func (s Asset) Check(ctx context.Context, req infer.CheckRequest) (infer.CheckResponse[AssetArgs], error) {
+	resp, err := s.base.Check(ctx, req)
+	if err != nil || len(resp.Failures) > 0 || resp.Inputs.Bonsai == nil ||
+		req.NewInputs.Get("bonsai").HasComputed() || req.NewInputs.Get("name").HasComputed() {
+		return resp, err
+	}
+	if resp.Inputs.hasArchives() {
+		resp.Failures = []p.CheckFailure{{Property: "bonsai",
+			Reason: "set bonsai, or url and sha512, or builds, but not more than one of them"}}
+		return resp, nil
+	}
+	var old *AssetArgs
+	if req.OldInputs.Len() > 0 {
+		if inputs, failures, err := infer.DefaultCheck[AssetArgs](ctx, req.OldInputs); err == nil && len(failures) == 0 {
+			old = &inputs
+		}
+	}
+	if err := fillFromBonsai(ctx, &resp.Inputs, old); err != nil {
+		resp.Failures = []p.CheckFailure{{Property: "bonsai", Reason: err.Error()}}
+	}
+	return resp, nil
 }
 
 type AssetArgs struct {
@@ -171,14 +201,25 @@ type AssetArgs struct {
 	Filters []string          `pulumi:"filters,optional" sensu:"filters"`
 	Headers map[string]string `pulumi:"headers,optional" sensu:"headers"`
 	Builds  []AssetBuild      `pulumi:"builds,optional" sensu:"builds"`
+	Bonsai  *BonsaiAsset      `pulumi:"bonsai,optional"`
 }
 
 func (*AssetArgs) kind() kind {
 	return kind{apiVersion: "core/v2", typeName: "Asset", plural: "assets", namespaced: true}
 }
 
+// keepWriteOnly keeps bonsai from the inputs before a refresh, as Sensu does not have it.
+func (s *AssetArgs) keepWriteOnly(old any) {
+	if o, ok := old.(*AssetArgs); ok {
+		s.Bonsai = o.Bonsai
+	}
+}
+
 func (s *AssetArgs) Annotate(a infer.Annotator) {
-	a.Describe(&s.URL, "The URL of the archive. Set url and sha512, or builds.")
+	a.Describe(&s.Bonsai, "The asset in Bonsai, the registry of Sensu assets, that the archives and the "+
+		"io.sensu.bonsai annotations come from, as with sensuctl asset add. Do not set url, sha512, filters, headers "+
+		"or builds with it.")
+	a.Describe(&s.URL, "The URL of the archive. Set url and sha512, or builds, or bonsai.")
 	a.Describe(&s.Sha512, "The SHA-512 checksum of the archive.")
 	a.Describe(&s.Filters, "Sensu query expressions that an agent must match to install the asset, such as "+
 		"\"entity.system.os == 'linux'\".")
