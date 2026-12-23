@@ -164,10 +164,9 @@ func (c *client) roundTrip(req *http.Request, method, path string) (*response, e
 	return &response{status: resp.StatusCode, header: resp.Header, body: data}, nil
 }
 
+// url returns the URL of path, which is already escaped, so that a name such as karlvr/disk-checks stays one segment.
 func (c *client) url(path string) string {
-	u := *c.baseURL
-	u.Path = strings.TrimSuffix(u.Path, "/") + path
-	return u.String()
+	return strings.TrimSuffix(c.baseURL.String(), "/") + path
 }
 
 // authorization returns the value of the Authorization header.

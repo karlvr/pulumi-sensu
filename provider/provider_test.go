@@ -144,3 +144,16 @@ func TestParseID(t *testing.T) {
 		t.Error("parseID accepted a namespace for a cluster role")
 	}
 }
+
+// Asset names from Bonsai have a slash, which must stay escaped in the URL
+func TestURLKeepsEscapedNames(t *testing.T) {
+	c, err := newClient(clientOptions{apiURL: "https://sensu.example.com:8080/", apiKey: "key"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := (&AssetArgs{}).kind().itemPath("default", "karlvr/sensu-plugins-disk-checks")
+	const want = "https://sensu.example.com:8080/api/core/v2/namespaces/default/assets/karlvr%2Fsensu-plugins-disk-checks"
+	if got := c.url(path); got != want {
+		t.Errorf("got %s\nwant %s", got, want)
+	}
+}

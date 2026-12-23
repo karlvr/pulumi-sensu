@@ -12,6 +12,8 @@ resources:
   asset:
     type: sensu:index:Asset
     properties:
+      # Asset names from Bonsai have a slash
+      name: e2e/asset
       namespace: "${ns.name}"
       builds:
         - url: https://example.com/a.tar.gz
