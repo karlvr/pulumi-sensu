@@ -29,7 +29,7 @@ namespace KarlVR.Pulumi.Sensu
         /// The namespace for resources that do not set one. It defaults to default, and can also be set with SENSU_NAMESPACE.
         /// </summary>
         [Output("namespace")]
-        public Output<string> Namespace { get; private set; } = null!;
+        public Output<string?> Namespace { get; private set; } = null!;
 
         /// <summary>
         /// The password to authenticate with. It can also be set with SENSU_PASSWORD.
@@ -147,13 +147,6 @@ namespace KarlVR.Pulumi.Sensu
 
         public ProviderArgs()
         {
-            ApiKey = Utilities.GetEnv("SENSU_API_KEY");
-            ApiUrl = Utilities.GetEnv("SENSU_API_URL");
-            InsecureSkipTlsVerify = Utilities.GetEnvBoolean("SENSU_INSECURE_SKIP_TLS_VERIFY");
-            Namespace = Utilities.GetEnv("SENSU_NAMESPACE") ?? "default";
-            Password = Utilities.GetEnv("SENSU_PASSWORD");
-            TrustedCaFile = Utilities.GetEnv("SENSU_TRUSTED_CA_FILE");
-            Username = Utilities.GetEnv("SENSU_USERNAME");
         }
         public static new ProviderArgs Empty => new ProviderArgs();
     }

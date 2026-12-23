@@ -19,7 +19,7 @@ type Provider struct {
 	// The URL of the Sensu backend API, such as https://sensu.example.com:8080. It can also be set with SENSU_API_URL.
 	ApiUrl pulumi.StringPtrOutput `pulumi:"apiUrl"`
 	// The namespace for resources that do not set one. It defaults to default, and can also be set with SENSU_NAMESPACE.
-	Namespace pulumi.StringOutput `pulumi:"namespace"`
+	Namespace pulumi.StringPtrOutput `pulumi:"namespace"`
 	// The password to authenticate with. It can also be set with SENSU_PASSWORD.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
 	// A PEM file of certificate authorities to trust for the API's TLS certificate, in addition to the system's. It can also be set with SENSU_TRUSTED_CA_FILE.
@@ -35,41 +35,6 @@ func NewProvider(ctx *pulumi.Context,
 		args = &ProviderArgs{}
 	}
 
-	if args.ApiKey == nil {
-		if d := internal.GetEnvOrDefault(nil, nil, "SENSU_API_KEY"); d != nil {
-			args.ApiKey = pulumi.StringPtr(d.(string))
-		}
-	}
-	if args.ApiUrl == nil {
-		if d := internal.GetEnvOrDefault(nil, nil, "SENSU_API_URL"); d != nil {
-			args.ApiUrl = pulumi.StringPtr(d.(string))
-		}
-	}
-	if args.InsecureSkipTlsVerify == nil {
-		if d := internal.GetEnvOrDefault(nil, internal.ParseEnvBool, "SENSU_INSECURE_SKIP_TLS_VERIFY"); d != nil {
-			args.InsecureSkipTlsVerify = pulumi.BoolPtr(d.(bool))
-		}
-	}
-	if args.Namespace == nil {
-		if d := internal.GetEnvOrDefault("default", nil, "SENSU_NAMESPACE"); d != nil {
-			args.Namespace = pulumi.StringPtr(d.(string))
-		}
-	}
-	if args.Password == nil {
-		if d := internal.GetEnvOrDefault(nil, nil, "SENSU_PASSWORD"); d != nil {
-			args.Password = pulumi.StringPtr(d.(string))
-		}
-	}
-	if args.TrustedCaFile == nil {
-		if d := internal.GetEnvOrDefault(nil, nil, "SENSU_TRUSTED_CA_FILE"); d != nil {
-			args.TrustedCaFile = pulumi.StringPtr(d.(string))
-		}
-	}
-	if args.Username == nil {
-		if d := internal.GetEnvOrDefault(nil, nil, "SENSU_USERNAME"); d != nil {
-			args.Username = pulumi.StringPtr(d.(string))
-		}
-	}
 	if args.ApiKey != nil {
 		args.ApiKey = pulumi.ToSecret(args.ApiKey).(pulumi.StringPtrInput)
 	}
@@ -173,8 +138,8 @@ func (o ProviderOutput) ApiUrl() pulumi.StringPtrOutput {
 }
 
 // The namespace for resources that do not set one. It defaults to default, and can also be set with SENSU_NAMESPACE.
-func (o ProviderOutput) Namespace() pulumi.StringOutput {
-	return o.ApplyT(func(v *Provider) pulumi.StringOutput { return v.Namespace }).(pulumi.StringOutput)
+func (o ProviderOutput) Namespace() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.Namespace }).(pulumi.StringPtrOutput)
 }
 
 // The password to authenticate with. It can also be set with SENSU_PASSWORD.

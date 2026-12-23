@@ -37,32 +37,18 @@ class ProviderArgs:
         :param pulumi.Input[_builtins.str] trusted_ca_file: A PEM file of certificate authorities to trust for the API's TLS certificate, in addition to the system's. It can also be set with SENSU_TRUSTED_CA_FILE.
         :param pulumi.Input[_builtins.str] username: The username to authenticate with. It can also be set with SENSU_USERNAME.
         """
-        if api_key is None:
-            api_key = _utilities.get_env('SENSU_API_KEY')
         if api_key is not None:
             pulumi.set(__self__, "api_key", api_key)
-        if api_url is None:
-            api_url = _utilities.get_env('SENSU_API_URL')
         if api_url is not None:
             pulumi.set(__self__, "api_url", api_url)
-        if insecure_skip_tls_verify is None:
-            insecure_skip_tls_verify = _utilities.get_env_bool('SENSU_INSECURE_SKIP_TLS_VERIFY')
         if insecure_skip_tls_verify is not None:
             pulumi.set(__self__, "insecure_skip_tls_verify", insecure_skip_tls_verify)
-        if namespace is None:
-            namespace = (_utilities.get_env('SENSU_NAMESPACE') or 'default')
         if namespace is not None:
             pulumi.set(__self__, "namespace", namespace)
-        if password is None:
-            password = _utilities.get_env('SENSU_PASSWORD')
         if password is not None:
             pulumi.set(__self__, "password", password)
-        if trusted_ca_file is None:
-            trusted_ca_file = _utilities.get_env('SENSU_TRUSTED_CA_FILE')
         if trusted_ca_file is not None:
             pulumi.set(__self__, "trusted_ca_file", trusted_ca_file)
-        if username is None:
-            username = _utilities.get_env('SENSU_USERNAME')
         if username is not None:
             pulumi.set(__self__, "username", username)
 
@@ -218,26 +204,12 @@ class Provider(pulumi.ProviderResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = ProviderArgs.__new__(ProviderArgs)
 
-            if api_key is None:
-                api_key = _utilities.get_env('SENSU_API_KEY')
             __props__.__dict__["api_key"] = None if api_key is None else pulumi.Output.secret(api_key)
-            if api_url is None:
-                api_url = _utilities.get_env('SENSU_API_URL')
             __props__.__dict__["api_url"] = api_url
-            if insecure_skip_tls_verify is None:
-                insecure_skip_tls_verify = _utilities.get_env_bool('SENSU_INSECURE_SKIP_TLS_VERIFY')
             __props__.__dict__["insecure_skip_tls_verify"] = pulumi.Output.from_input(insecure_skip_tls_verify).apply(pulumi.runtime.to_json) if insecure_skip_tls_verify is not None else None
-            if namespace is None:
-                namespace = (_utilities.get_env('SENSU_NAMESPACE') or 'default')
             __props__.__dict__["namespace"] = namespace
-            if password is None:
-                password = _utilities.get_env('SENSU_PASSWORD')
             __props__.__dict__["password"] = None if password is None else pulumi.Output.secret(password)
-            if trusted_ca_file is None:
-                trusted_ca_file = _utilities.get_env('SENSU_TRUSTED_CA_FILE')
             __props__.__dict__["trusted_ca_file"] = trusted_ca_file
-            if username is None:
-                username = _utilities.get_env('SENSU_USERNAME')
             __props__.__dict__["username"] = username
         secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["apiKey", "password"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
@@ -265,7 +237,7 @@ class Provider(pulumi.ProviderResource):
 
     @_builtins.property
     @pulumi.getter
-    def namespace(self) -> pulumi.Output[_builtins.str]:
+    def namespace(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The namespace for resources that do not set one. It defaults to default, and can also be set with SENSU_NAMESPACE.
         """

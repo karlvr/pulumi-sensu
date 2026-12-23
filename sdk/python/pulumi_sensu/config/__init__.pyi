@@ -29,7 +29,7 @@ insecureSkipTlsVerify: Optional[bool]
 Do not verify the API's TLS certificate. Use it only for tests. It can also be set with SENSU_INSECURE_SKIP_TLS_VERIFY.
 """
 
-namespace: str
+namespace: Optional[str]
 """
 The namespace for resources that do not set one. It defaults to default, and can also be set with SENSU_NAMESPACE.
 """

@@ -3,7 +3,14 @@ package provider
 import (
 	"encoding/json"
 	"reflect"
+	"slices"
 	"testing"
+
+	"github.com/blang/semver"
+	p "github.com/pulumi/pulumi-go-provider"
+	"github.com/pulumi/pulumi-go-provider/integration"
+	presource "github.com/pulumi/pulumi/sdk/v3/go/common/resource"
+	"github.com/pulumi/pulumi/sdk/v3/go/property"
 )
 
 // argTypes are the inputs and state of each resource.
@@ -142,6 +149,89 @@ func TestParseID(t *testing.T) {
 	}
 	if _, _, err := (&ClusterRoleArgs{}).kind().parseID("ops/admin"); err == nil {
 		t.Error("parseID accepted a namespace for a cluster role")
+	}
+}
+
+// Pulumi keeps the checked config of the provider in the state, and replaces each resource of the provider when the
+// provider is replaced. So the config must not take values from the environment, and only a change to the namespace
+// may replace the provider.
+func TestConfig(t *testing.T) {
+	t.Setenv("SENSU_API_URL", "https://127.0.0.1:48080")
+	t.Setenv("SENSU_API_KEY", "key")
+	t.Setenv("SENSU_NAMESPACE", "ops")
+	t.Setenv("SENSU_TRUSTED_CA_FILE", "/tmp/ca.pem")
+	// Each check gets a new provider, as infer keeps the fields of the config from an earlier CheckConfig
+	server := func() integration.Server {
+		prov, err := New()
+		if err != nil {
+			t.Fatal(err)
+		}
+		s, err := integration.NewServer(t.Context(), Name, semver.MustParse("0.1.1"), integration.WithProvider(prov))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return s
+	}
+	urn := presource.URN("urn:pulumi:test::test::pulumi:providers:sensu::default")
+	inputs := func(values map[string]string) property.Map {
+		m := map[string]property.Value{"version": property.New("0.1.1")}
+		for k, v := range values {
+			m[k] = property.New(v)
+		}
+		return property.NewMap(m)
+	}
+	check := func(s integration.Server, news property.Map) property.Map {
+		resp, err := s.CheckConfig(p.CheckRequest{Urn: urn, Inputs: news})
+		if err != nil || len(resp.Failures) > 0 {
+			t.Fatalf("CheckConfig: %v %v", err, resp.Failures)
+		}
+		return resp.Inputs
+	}
+	// The engine adds the version to the checked inputs
+	diff := func(olds, news property.Map) (changes, replaces []string) {
+		s := server()
+		checked := check(s, news).Set("version", news.Get("version"))
+		resp, err := s.DiffConfig(p.DiffRequest{Urn: urn, State: olds, OldInputs: olds, Inputs: checked})
+		if err != nil {
+			t.Fatalf("DiffConfig: %v", err)
+		}
+		for k, d := range resp.DetailedDiff {
+			changes = append(changes, k)
+			if d.Kind == p.AddReplace || d.Kind == p.UpdateReplace || d.Kind == p.DeleteReplace {
+				replaces = append(replaces, k)
+			}
+		}
+		slices.Sort(changes)
+		slices.Sort(replaces)
+		return changes, replaces
+	}
+
+	checked := check(server(), inputs(nil))
+	for _, key := range []string{"apiUrl", "apiKey", "namespace", "trustedCaFile"} {
+		if _, ok := checked.GetOk(key); ok {
+			t.Errorf("CheckConfig took %s from the environment", key)
+		}
+	}
+
+	// The state of a provider that pulumi import made has only the version and the download URL
+	olds := inputs(nil).Set("__internal", property.New(property.NewMap(map[string]property.Value{
+		"pluginDownloadURL": property.New("github://api.github.com/karlvr"),
+	})))
+	for _, tc := range []struct {
+		name              string
+		news              property.Map
+		changes, replaces []string
+	}{
+		{"same", inputs(nil), nil, nil},
+		{"connection", inputs(map[string]string{"apiUrl": "https://sensu.example.com:8080", "trustedCaFile": "/ca.pem"}),
+			[]string{"apiUrl", "trustedCaFile"}, nil},
+		{"version", property.NewMap(map[string]property.Value{"version": property.New("0.1.2")}), []string{"version"}, nil},
+		{"namespace", inputs(map[string]string{"namespace": "ops"}), []string{"namespace"}, []string{"namespace"}},
+	} {
+		changes, replaces := diff(olds, tc.news)
+		if !slices.Equal(changes, tc.changes) || !slices.Equal(replaces, tc.replaces) {
+			t.Errorf("%s: changes %v and replaces %v, want %v and %v", tc.name, changes, replaces, tc.changes, tc.replaces)
+		}
 	}
 }
 

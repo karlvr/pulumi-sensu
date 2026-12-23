@@ -13,7 +13,7 @@ const __config = new pulumi.Config("sensu");
 export declare const apiKey: string | undefined;
 Object.defineProperty(exports, "apiKey", {
     get() {
-        return __config.get("apiKey") ?? utilities.getEnv("SENSU_API_KEY");
+        return __config.get("apiKey");
     },
     enumerable: true,
 });
@@ -24,7 +24,7 @@ Object.defineProperty(exports, "apiKey", {
 export declare const apiUrl: string | undefined;
 Object.defineProperty(exports, "apiUrl", {
     get() {
-        return __config.get("apiUrl") ?? utilities.getEnv("SENSU_API_URL");
+        return __config.get("apiUrl");
     },
     enumerable: true,
 });
@@ -35,7 +35,7 @@ Object.defineProperty(exports, "apiUrl", {
 export declare const insecureSkipTlsVerify: boolean | undefined;
 Object.defineProperty(exports, "insecureSkipTlsVerify", {
     get() {
-        return __config.getObject<boolean>("insecureSkipTlsVerify") ?? utilities.getEnvBoolean("SENSU_INSECURE_SKIP_TLS_VERIFY");
+        return __config.getObject<boolean>("insecureSkipTlsVerify");
     },
     enumerable: true,
 });
@@ -43,10 +43,10 @@ Object.defineProperty(exports, "insecureSkipTlsVerify", {
 /**
  * The namespace for resources that do not set one. It defaults to default, and can also be set with SENSU_NAMESPACE.
  */
-export declare const namespace: string;
+export declare const namespace: string | undefined;
 Object.defineProperty(exports, "namespace", {
     get() {
-        return __config.get("namespace") ?? (utilities.getEnv("SENSU_NAMESPACE") || "default");
+        return __config.get("namespace");
     },
     enumerable: true,
 });
@@ -57,7 +57,7 @@ Object.defineProperty(exports, "namespace", {
 export declare const password: string | undefined;
 Object.defineProperty(exports, "password", {
     get() {
-        return __config.get("password") ?? utilities.getEnv("SENSU_PASSWORD");
+        return __config.get("password");
     },
     enumerable: true,
 });
@@ -68,7 +68,7 @@ Object.defineProperty(exports, "password", {
 export declare const trustedCaFile: string | undefined;
 Object.defineProperty(exports, "trustedCaFile", {
     get() {
-        return __config.get("trustedCaFile") ?? utilities.getEnv("SENSU_TRUSTED_CA_FILE");
+        return __config.get("trustedCaFile");
     },
     enumerable: true,
 });
@@ -79,7 +79,7 @@ Object.defineProperty(exports, "trustedCaFile", {
 export declare const username: string | undefined;
 Object.defineProperty(exports, "username", {
     get() {
-        return __config.get("username") ?? utilities.getEnv("SENSU_USERNAME");
+        return __config.get("username");
     },
     enumerable: true,
 });

@@ -30,7 +30,7 @@ export class Provider extends pulumi.ProviderResource {
     /**
      * The namespace for resources that do not set one. It defaults to default, and can also be set with SENSU_NAMESPACE.
      */
-    declare public readonly namespace: pulumi.Output<string>;
+    declare public readonly namespace: pulumi.Output<string | undefined>;
     /**
      * The password to authenticate with. It can also be set with SENSU_PASSWORD.
      */
@@ -55,13 +55,13 @@ export class Provider extends pulumi.ProviderResource {
         let resourceInputs: pulumi.Inputs = {};
         opts = opts || {};
         {
-            resourceInputs["apiKey"] = (args?.apiKey ? pulumi.secret(args.apiKey) : undefined) ?? utilities.getEnv("SENSU_API_KEY");
-            resourceInputs["apiUrl"] = (args?.apiUrl) ?? utilities.getEnv("SENSU_API_URL");
-            resourceInputs["insecureSkipTlsVerify"] = pulumi.output((args?.insecureSkipTlsVerify) ?? utilities.getEnvBoolean("SENSU_INSECURE_SKIP_TLS_VERIFY")).apply(JSON.stringify);
-            resourceInputs["namespace"] = (args?.namespace) ?? (utilities.getEnv("SENSU_NAMESPACE") || "default");
-            resourceInputs["password"] = (args?.password ? pulumi.secret(args.password) : undefined) ?? utilities.getEnv("SENSU_PASSWORD");
-            resourceInputs["trustedCaFile"] = (args?.trustedCaFile) ?? utilities.getEnv("SENSU_TRUSTED_CA_FILE");
-            resourceInputs["username"] = (args?.username) ?? utilities.getEnv("SENSU_USERNAME");
+            resourceInputs["apiKey"] = args?.apiKey ? pulumi.secret(args.apiKey) : undefined;
+            resourceInputs["apiUrl"] = args?.apiUrl;
+            resourceInputs["insecureSkipTlsVerify"] = pulumi.output(args?.insecureSkipTlsVerify).apply(JSON.stringify);
+            resourceInputs["namespace"] = args?.namespace;
+            resourceInputs["password"] = args?.password ? pulumi.secret(args.password) : undefined;
+            resourceInputs["trustedCaFile"] = args?.trustedCaFile;
+            resourceInputs["username"] = args?.username;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["apiKey", "password"] };

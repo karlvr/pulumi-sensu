@@ -25,47 +25,47 @@ class _ExportableConfig(types.ModuleType):
         """
         An API key to authenticate with. Use it instead of username and password. It can also be set with SENSU_API_KEY.
         """
-        return __config__.get('apiKey') or _utilities.get_env('SENSU_API_KEY')
+        return __config__.get('apiKey')
 
     @_builtins.property
     def api_url(self) -> Optional[str]:
         """
         The URL of the Sensu backend API, such as https://sensu.example.com:8080. It can also be set with SENSU_API_URL.
         """
-        return __config__.get('apiUrl') or _utilities.get_env('SENSU_API_URL')
+        return __config__.get('apiUrl')
 
     @_builtins.property
     def insecure_skip_tls_verify(self) -> Optional[bool]:
         """
         Do not verify the API's TLS certificate. Use it only for tests. It can also be set with SENSU_INSECURE_SKIP_TLS_VERIFY.
         """
-        return __config__.get_bool('insecureSkipTlsVerify') or _utilities.get_env_bool('SENSU_INSECURE_SKIP_TLS_VERIFY')
+        return __config__.get_bool('insecureSkipTlsVerify')
 
     @_builtins.property
-    def namespace(self) -> str:
+    def namespace(self) -> Optional[str]:
         """
         The namespace for resources that do not set one. It defaults to default, and can also be set with SENSU_NAMESPACE.
         """
-        return __config__.get('namespace') or (_utilities.get_env('SENSU_NAMESPACE') or 'default')
+        return __config__.get('namespace')
 
     @_builtins.property
     def password(self) -> Optional[str]:
         """
         The password to authenticate with. It can also be set with SENSU_PASSWORD.
         """
-        return __config__.get('password') or _utilities.get_env('SENSU_PASSWORD')
+        return __config__.get('password')
 
     @_builtins.property
     def trusted_ca_file(self) -> Optional[str]:
         """
         A PEM file of certificate authorities to trust for the API's TLS certificate, in addition to the system's. It can also be set with SENSU_TRUSTED_CA_FILE.
         """
-        return __config__.get('trustedCaFile') or _utilities.get_env('SENSU_TRUSTED_CA_FILE')
+        return __config__.get('trustedCaFile')
 
     @_builtins.property
     def username(self) -> Optional[str]:
         """
         The username to authenticate with. It can also be set with SENSU_USERNAME.
         """
-        return __config__.get('username') or _utilities.get_env('SENSU_USERNAME')
+        return __config__.get('username')
 

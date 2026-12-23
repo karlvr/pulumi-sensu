@@ -114,6 +114,9 @@ new sensu.Check("cpu", {
 
 - **Names.** The `name` of a resource defaults to the Pulumi resource name with a random suffix, as Pulumi does for
   other providers. Set `name` to use an exact name. Changing `name` or `namespace` replaces the resource.
+- **Configuration.** A change to the configuration of the provider, or to its version, updates the provider. Only a
+  change to `namespace` replaces the provider, and so replaces its resources. The values of the environment variables
+  do not go into the state.
 - **IDs.** The ID of a resource in a namespace is `namespace/name`, such as `default/cpu`. The ID of a resource without
   a namespace, such as a cluster role or a user, is its name. Use these IDs with `pulumi import`.
 - **Existing resources.** Creating a resource that exists in Sensu fails, so that Pulumi does not take over a resource

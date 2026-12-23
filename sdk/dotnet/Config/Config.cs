@@ -32,7 +32,7 @@ namespace KarlVR.Pulumi.Sensu
 
         private static readonly global::Pulumi.Config __config = new global::Pulumi.Config("sensu");
 
-        private static readonly __Value<string?> _apiKey = new __Value<string?>(() => __config.Get("apiKey") ?? Utilities.GetEnv("SENSU_API_KEY"));
+        private static readonly __Value<string?> _apiKey = new __Value<string?>(() => __config.Get("apiKey"));
         /// <summary>
         /// An API key to authenticate with. Use it instead of username and password. It can also be set with SENSU_API_KEY.
         /// </summary>
@@ -42,7 +42,7 @@ namespace KarlVR.Pulumi.Sensu
             set => _apiKey.Set(value);
         }
 
-        private static readonly __Value<string?> _apiUrl = new __Value<string?>(() => __config.Get("apiUrl") ?? Utilities.GetEnv("SENSU_API_URL"));
+        private static readonly __Value<string?> _apiUrl = new __Value<string?>(() => __config.Get("apiUrl"));
         /// <summary>
         /// The URL of the Sensu backend API, such as https://sensu.example.com:8080. It can also be set with SENSU_API_URL.
         /// </summary>
@@ -52,7 +52,7 @@ namespace KarlVR.Pulumi.Sensu
             set => _apiUrl.Set(value);
         }
 
-        private static readonly __Value<bool?> _insecureSkipTlsVerify = new __Value<bool?>(() => __config.GetBoolean("insecureSkipTlsVerify") ?? Utilities.GetEnvBoolean("SENSU_INSECURE_SKIP_TLS_VERIFY"));
+        private static readonly __Value<bool?> _insecureSkipTlsVerify = new __Value<bool?>(() => __config.GetBoolean("insecureSkipTlsVerify"));
         /// <summary>
         /// Do not verify the API's TLS certificate. Use it only for tests. It can also be set with SENSU_INSECURE_SKIP_TLS_VERIFY.
         /// </summary>
@@ -62,7 +62,7 @@ namespace KarlVR.Pulumi.Sensu
             set => _insecureSkipTlsVerify.Set(value);
         }
 
-        private static readonly __Value<string?> _namespace = new __Value<string?>(() => __config.Get("namespace") ?? Utilities.GetEnv("SENSU_NAMESPACE") ?? "default");
+        private static readonly __Value<string?> _namespace = new __Value<string?>(() => __config.Get("namespace"));
         /// <summary>
         /// The namespace for resources that do not set one. It defaults to default, and can also be set with SENSU_NAMESPACE.
         /// </summary>
@@ -72,7 +72,7 @@ namespace KarlVR.Pulumi.Sensu
             set => _namespace.Set(value);
         }
 
-        private static readonly __Value<string?> _password = new __Value<string?>(() => __config.Get("password") ?? Utilities.GetEnv("SENSU_PASSWORD"));
+        private static readonly __Value<string?> _password = new __Value<string?>(() => __config.Get("password"));
         /// <summary>
         /// The password to authenticate with. It can also be set with SENSU_PASSWORD.
         /// </summary>
@@ -82,7 +82,7 @@ namespace KarlVR.Pulumi.Sensu
             set => _password.Set(value);
         }
 
-        private static readonly __Value<string?> _trustedCaFile = new __Value<string?>(() => __config.Get("trustedCaFile") ?? Utilities.GetEnv("SENSU_TRUSTED_CA_FILE"));
+        private static readonly __Value<string?> _trustedCaFile = new __Value<string?>(() => __config.Get("trustedCaFile"));
         /// <summary>
         /// A PEM file of certificate authorities to trust for the API's TLS certificate, in addition to the system's. It can also be set with SENSU_TRUSTED_CA_FILE.
         /// </summary>
@@ -92,7 +92,7 @@ namespace KarlVR.Pulumi.Sensu
             set => _trustedCaFile.Set(value);
         }
 
-        private static readonly __Value<string?> _username = new __Value<string?>(() => __config.Get("username") ?? Utilities.GetEnv("SENSU_USERNAME"));
+        private static readonly __Value<string?> _username = new __Value<string?>(() => __config.Get("username"));
         /// <summary>
         /// The username to authenticate with. It can also be set with SENSU_USERNAME.
         /// </summary>
