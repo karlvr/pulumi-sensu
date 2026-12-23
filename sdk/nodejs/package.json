@@ -1,6 +1,6 @@
 {
     "name": "pulumi-sensu",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "keywords": [
         "sensu",
         "monitoring",
@@ -24,7 +24,7 @@
     "pulumi": {
         "resource": true,
         "name": "sensu",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "server": "github://api.github.com/karlvr"
     }
 }
